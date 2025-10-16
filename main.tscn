@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfugirjab10dx"]
+
+[ext_resource type="PackedScene" uid="uid://chbcuk2bvybb7" path="res://map.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b8ib77mrnexc1" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://c36dq5jatfmqb" path="res://ennemy.tscn" id="2_h2yge"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(1, 1)
+
+[node name="Ennemy" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_h2yge")]
+position = Vector2(-269, -14)
+target = NodePath("../Player")
+
+[node name="Map" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(-58, -1)
